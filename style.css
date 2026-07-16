@@ -1,0 +1,295 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(-45deg,#ff8ecf,#ffb6d9,#ffc8e4,#ffd9ec);
+    background-size:400% 400%;
+    animation:fundo 12s ease infinite;
+}
+
+@keyframes fundo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:420px;
+    padding:35px;
+
+    background:white;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+    animation:aparecer .8s;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart-image{
+    width:110px;
+    margin-bottom:20px;
+    animation:pulsar 2s infinite;
+}
+
+@keyframes pulsar{
+
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+
+}
+
+h1{
+    color:#ff1493;
+    font-size:34px;
+}
+
+h2{
+    margin-top:10px;
+    color:#444;
+}
+
+.subtitle{
+    margin-top:15px;
+    color:#777;
+}
+
+.buttons{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+
+    margin-top:40px;
+
+}
+
+button{
+
+    width:130px;
+    height:60px;
+
+    border:none;
+    border-radius:15px;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+
+}
+
+#sim{
+
+    background:#ff1493;
+    color:white;
+
+}
+
+#sim:hover{
+
+    transform:scale(1.08);
+
+}
+
+#nao{
+
+    background:white;
+    color:#444;
+
+}
+
+#nao:hover{
+
+    background:#f4f4f4;
+
+}
+
+#final{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:#ffd6ea;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    animation:fade .7s;
+
+    z-index:1000;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+#final h1{
+
+    color:#ff1493;
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+#final p{
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#444;
+
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* Corações */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    pointer-events:none;
+
+    animation:subir linear forwards;
+
+}
+
+@keyframes subir{
+
+    from{
+
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .container{
+
+        width:92%;
+        padding:25px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    h2{
+
+        font-size:22px;
+
+    }
+
+    .subtitle{
+
+        font-size:16px;
+
+    }
+
+    button{
+
+        width:120px;
+        height:55px;
+
+        font-size:20px;
+
+    }
+
+    .heart-image{
+
+        width:90px;
+
+    }
+
+    #final h1{
+
+        font-size:30px;
+
+    }
+
+    #final p{
+
+        font-size:20px;
+
+    }
+
+}
